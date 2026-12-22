@@ -27,7 +27,8 @@ def remove_kashida(string):
         clean_words = []
         for word in words:
             if len(word) > 1:
-                clean_words.append(re.sub('\u0640', '', word))
+                stripped = re.sub('\u0640', '', word)
+                clean_words.append(stripped if stripped else word)
             else:
                 clean_words.append(word)
     s = " ".join(clean_words)
